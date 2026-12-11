@@ -1,5 +1,7 @@
 # TP final « Médiathèque » : réponses
 
+**Auteur : Hijazi Yahya**
+
 **Dépôt git : https://github.com/pushmodecracker23/mediatheque** (privé : invitation sur demande)
 
 Ce document contient, pour chaque étape, ce qu'on observe lors des **expérimentations** (Ex.y) et les réponses aux **questions** (Qx.y). Le code rendu est l'état final de l'application (étapes 0 à 14, plus les bonus de l'étape 15).
