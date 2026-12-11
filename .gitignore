@@ -28,4 +28,4 @@ test-results/
 playwright-report/
 
 # Version PDF des réponses (rendue sur Moodle, générée depuis REPONSES.md)
-REPONSES.pdf
+REPONSES*.pdf
