@@ -21,10 +21,6 @@ node scripts/check-db.ts [db-corrompu.json]
 
 Comptes : `lea@mediatheque.fr` / `lea`, `tom@mediatheque.fr` / `tom`, `admin@mediatheque.fr` / `admin`.
 
-### Versions utilisées
-
-React 19.3, Vite 8.4 (Rolldown), TypeScript 7.0, React Router 8.5, TanStack Query 5.108, Zod 4.6, Zustand 5.1, React Hook Form 7.93 et @hookform/resolvers 7, Tailwind CSS 4.3, shadcn 4.24 (Radix, style Nova), oxlint 1.97, Vitest 5.1, MSW 3.0, Playwright 1.65.
-
 ### Arborescence finale (étape 8 et suivantes)
 
 ```
