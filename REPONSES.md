@@ -2,51 +2,6 @@
 
 **Dépôt git : https://github.com/pushmodecracker23/mediatheque**
 
-## Lancer le projet
-
-```bash
-npm install
-npm run db:reset        # crée db.json à partir de db.seed.json
-npm run api             # terminal 1 : API json-server sur http://localhost:3001
-npm run dev             # terminal 2 : application sur http://localhost:5173
-
-npm run typecheck       # tsc -b
-npm run lint            # oxlint (règles d'import par feature)
-npm run build           # tsc -b && vite build
-npm run test:run        # Vitest + Testing Library + MSW (sans API)
-npm run test:e2e        # bonus B3 : Playwright (lance l'API et Vite si besoin)
-npm run dev:mock        # bonus B7 : application sans backend (MSW dans le navigateur)
-node scripts/check-db.ts [db-corrompu.json]
-```
-
-Comptes : `lea@mediatheque.fr` / `lea`, `tom@mediatheque.fr` / `tom`, `admin@mediatheque.fr` / `admin`.
-
-### Arborescence finale (étape 8 et suivantes)
-
-```
-src/
-├─ main.tsx                 crée queryClient + routeur, démarre MSW si VITE_MOCK=true (B7)
-├─ app/                     App, query-client, router (createRoutes / createAppRouter), RootLayout, RouteError
-├─ features/
-│  ├─ books/                api/ (schemas, books, queries, mutations), components/, routes/, search.ts, index.ts
-│  ├─ auth/                 api, store (Zustand persistant), RequireAuth, UserMenu, LoginPage, index.ts
-│  ├─ loans/                LoansPage, LoanRow, LoanCount, index.ts
-│  └─ theme/                store (Zustand persistant), ThemeToggle, index.ts
-├─ shared/                  api/http.ts, api/report-error.ts, lib/format.ts, lib/utils.ts, ui/ (Panel, Spinner, ErrorView, Field, button, dialog, sonner)
-└─ test/                    handlers (mini json-server MSW), server, browser (B7), setup, render-app
-```
-
-### Écarts assumés par rapport à l'énoncé
-
-- **Fichiers intermédiaires** : `src/domain/book.ts` est devenu `features/books/api/schemas.ts` (étape 8), et `SORTS` vit dans `features/books/search.ts` (`filters.ts` n'avait plus d'autre contenu après l'étape 7). `sample.ts`, `useBooks.ts`, `App.tsx` (racine) et `NotFound` ont été supprimés comme demandé.
-- **`.oxlintrc.json`** : en plus des motifs de l'énoncé, j'ai ajouté `@features/*/**` et `@app/**`. oxlint 1.97 compare les motifs `group` comme des globs stricts (`*` = un seul segment) : `@/features/*/*` ne bloquait donc pas `@/features/books/api/queries` (trois segments). Voir E8.2.
-- **`staleTime: 10_000`** (E5.4) est resté dans `app/query-client.ts`, car E9.2 s'appuie dessus.
-- **Messages Zod** : les erreurs de type ont aussi leur message français (`z.string("Titre obligatoire")`…), pour qu'un champ absent ne donne pas « Invalid input ».
-- **Tests** : `testTimeout: 20_000` et `configure({ asyncUtilTimeout: 5_000 })`, pour laisser de la marge aux postes lents (la suite tourne en ~5 s sur une machine normale).
-- **shadcn `sonner.tsx`** : il importait `next-themes`. Je l'ai adapté pour recevoir le thème en prop (`shared/` ne peut pas lire le store du thème).
-
----
-
 ## Étape 0 : Créer le projet
 
 ### Expérimentations
